@@ -1,0 +1,254 @@
+---
+// protocolo-dentario.astro - Página "Prótese protocolo" (dentadura fixa sobre implantes)
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import OrigemWhatsApp from '../components/OrigemWhatsApp.astro';
+import LinkPagina from '../components/LinkPagina.astro';
+import { publicada } from '../data/publicadas';
+import '../styles/paginas.css';
+
+const site = 'https://jamildentista.com.br';
+const url = `${site}/protocolo-dentario/`;
+const title = 'Prótese protocolo em Ipanema | Dr. Jamil Mizrahi';
+const description =
+  'Prótese protocolo, a dentadura fixa sobre implantes, com planejamento digital em Ipanema. Dr. Jamil Mizrahi, CRO-RJ 21.872. Consultório particular.';
+const revisado = '2026-12-05'; // data da última atualização do conteúdo
+
+const waMsg = 'Olá, Dr. Jamil! Gostaria de saber como funciona a avaliação para prótese protocolo.';
+const waBase = 'https://wa.me/5521986631972?text=';
+const wa = (code: string) => `${waBase}${encodeURIComponent(`${waMsg} (cód. ${code})`)}`;
+
+const passos = [
+  { t: 'Avaliação', d: 'Consulta com o próprio Dr. Jamil: exame da boca, conversa sobre a dentadura atual ou os dentes que restam e pedido de tomografia.' },
+  { t: 'Escaneamento e tomografia', d: 'A boca é escaneada sem massa de moldagem. Somado à tomografia, isso gera um modelo digital completo da arcada.' },
+  { t: 'Planejamento digital', d: 'No computador são definidos o número de implantes, a posição de cada um e o formato da prótese, antes da cirurgia.' },
+  { t: 'Instalação dos implantes', d: 'Com anestesia local, no consultório e, quando indicado, com acompanhamento de médico anestesista. Quando indicada, com guia cirúrgico impresso em 3D, que orienta a instalação conforme o planejamento.' },
+  { t: 'Prótese provisória', d: 'Quando o caso permite, a prótese provisória fixa é instalada logo após a cirurgia (carga imediata). Em outros casos, aguarda-se a cicatrização.' },
+  { t: 'Prótese definitiva', d: 'Depois da cicatrização, que costuma levar alguns meses, é instalada a prótese protocolo definitiva, parafusada sobre os implantes.' },
+  { t: 'Manutenção', d: 'Revisões periódicas no consultório para limpeza, ajuste e cuidado com a gengiva ao redor dos implantes.' },
+];
+
+const faq = [
+  { q: 'O que é prótese protocolo?', a: 'É uma prótese fixa que substitui todos os dentes de uma arcada e fica parafusada sobre implantes. Por isso também é chamada de dentadura fixa. Ela não é retirada para comer nem para dormir.' },
+  { q: 'Quantos implantes são necessários?', a: 'O número de implantes é definido no planejamento digital, a partir da tomografia e da quantidade de osso de cada arcada. Por isso só é possível dizer depois da avaliação.' },
+  { q: 'Saio do consultório com dentes fixos?', a: 'Quando o caso permite, sim: a prótese provisória fixa é instalada logo após a cirurgia (carga imediata). A indicação depende do osso e da estabilidade dos implantes, e é confirmada na avaliação.' },
+  { q: 'Dá para fazer protocolo superior?', a: 'Sim. A prótese protocolo pode ser feita na arcada superior, na inferior ou nas duas. Cada arcada tem a sua própria avaliação de osso e o seu planejamento.' },
+  { q: 'Preciso tirar a prótese para limpar?', a: 'Não. A higiene é feita em casa com a prótese no lugar, com as orientações dadas no consultório. Nas consultas de manutenção, o Dr. Jamil faz a limpeza e a revisão da prótese e da gengiva.' },
+  { q: 'A prótese protocolo dói?', a: 'A cirurgia é feita com anestesia local. O desconforto depois do procedimento é acompanhado com a medicação indicada pelo Dr. Jamil. A recuperação varia de caso para caso e as orientações são dadas no dia da cirurgia.' },
+  { q: 'Posso fazer a cirurgia com anestesista?', a: 'Sim. O consultório trabalha com médico anestesista. Quando indicado, a cirurgia pode ser feita com o acompanhamento dele, para mais conforto e tranquilidade, inclusive para quem tem ansiedade.' },
+  { q: 'Quanto custa a prótese protocolo?', a: 'Depende do número de implantes, da quantidade de osso e do tipo de prótese. Por isso, o valor só é apresentado depois da avaliação, junto com o plano de tratamento.' },
+  { q: 'Vocês atendem plano odontológico?', a: 'Não. O consultório é particular.' },
+];
+
+const extraSchema = [
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Implantes dentários', item: `${site}/implantes-dentarios/` },
+      { '@type': 'ListItem', position: 3, name: 'Prótese protocolo', item: url },
+    ],
+  },
+  {
+    '@type': 'MedicalProcedure',
+    '@id': `${url}#procedimento`,
+    name: 'Prótese protocolo sobre implantes',
+    alternateName: ['Protocolo dentário', 'Dentadura fixa sobre implantes', 'Protocolo sobre implante'],
+    procedureType: 'https://schema.org/SurgicalProcedure',
+    bodyLocation: 'Boca',
+    howPerformed: 'Planejamento digital a partir de escaneamento intraoral e tomografia; instalação dos implantes com anestesia local e prótese fixa parafusada sobre os implantes.',
+    url,
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  image="/images/implantes/protocolo-proteses-superior-inferior.webp"
+  canonicalURL={url}
+  bodyClass="wp-singular page-template-default page wp-theme-Divi et-tb-has-template et-tb-has-header et_button_no_icon et_pb_footer_columns1 et_cover_background et_pb_gutter et_pb_gutters3 et_no_sidebar et_divi_theme et-db"
+  articleId="protocolo-dentario"
+  articleClass="page type-page status-publish hentry"
+  extraSchema={extraSchema}
+>
+  <Header slot="header" />
+
+  <div class="imp">
+    <!-- TOPO -->
+    <section class="imp-hero">
+      <div class="imp-wrap imp-hero-in">
+        <div class="imp-hero-txt">
+          <nav class="imp-crumbs" aria-label="Você está em">
+            <a href="/">Início</a><span aria-hidden="true">›</span><LinkPagina href="/implantes-dentarios/">Implantes dentários</LinkPagina><span aria-hidden="true">›</span><span aria-current="page">Prótese protocolo</span>
+          </nav>
+          <p class="imp-eyebrow">Prótese protocolo em Ipanema</p>
+          <h1>Prótese protocolo: dentadura fixa sobre implantes</h1>
+          <p class="imp-lead">
+            Para quem usa dentadura que solta ou perdeu os dentes de uma arcada. A prótese fica parafusada sobre
+            implantes, planejados em 3D, e não é retirada para comer nem para dormir.
+          </p>
+          <p class="imp-cred">
+            <strong>Dr. Jamil Alberto Mizrahi</strong> · Cirurgião-dentista · CRO-RJ 21.872 · Especialista em Prótese Dentária e Implantodontia
+          </p>
+          <div class="imp-ctas">
+            <a class="imp-btn imp-btn-wa" href={wa('SO')} data-wa data-msg={waMsg} target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+              Tirar uma dúvida no WhatsApp
+            </a>
+            <a class="imp-btn imp-btn-line" href="tel:+5521986631972" data-tel>Ligar (21) 98663-1972</a>
+          </div>
+          <ul class="imp-facts" aria-label="Destaques">
+            <li><strong>Fixa</strong><span>parafusada nos implantes</span></li>
+            <li><strong>Planejada</strong><span>em 3D no computador</span></li>
+            <li><strong>Particular</strong><span>com hora marcada</span></li>
+          </ul>
+        </div>
+        <figure class="imp-hero-fig">
+          <img
+            src="/images/implantes/protocolo-proteses-superior-inferior.webp"
+            alt="Próteses protocolo de cima e de baixo feitas pelo Dr. Jamil, com os pontos onde são parafusadas nos implantes"
+            width="1280" height="800" fetchpriority="high" decoding="async"
+          />
+          <figcaption>Próteses protocolo de cima e de baixo, prontas para serem parafusadas nos implantes.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PARA QUEM -->
+    <section class="imp-sec">
+      <div class="imp-wrap imp-two">
+        <div>
+          <p class="imp-eyebrow">Para quem é</p>
+          <h2>Quando a prótese protocolo é indicada</h2>
+          <ul class="imp-checks">
+            <li>Quem usa dentadura que solta, machuca ou atrapalha para comer e falar.</li>
+            <li>Quem perdeu todos os dentes de uma arcada, de cima ou de baixo.</li>
+            <li>Quem tem dentes muito comprometidos e vai precisar extrair os que restam.</li>
+          </ul>
+        </div>
+        <aside class="imp-note">
+          <h3>Todo caso começa pela avaliação</h3>
+          <p>
+            A indicação depende da saúde geral e da quantidade de osso em cada arcada, e isso só se sabe com exame
+            clínico e tomografia. Condições como diabetes são avaliadas com exames laboratoriais, e o hábito de fumar, caso a caso.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- COMPARAÇÃO -->
+    <section class="imp-sec imp-soft" id="diferenca">
+      <div class="imp-wrap">
+        <p class="imp-eyebrow">A diferença</p>
+        <h2>Dentadura removível ou protocolo fixo?</h2>
+        <div class="imp-compare">
+          <div class="imp-compare-col">
+            <h3>Dentadura removível</h3>
+            <ul>
+              <li>Apoiada na gengiva, pode soltar ao falar ou comer, o que traz insegurança.</li>
+              <li>Sai da boca para limpar e para dormir.</li>
+              <li>Costuma cobrir o céu da boca, na arcada de cima.</li>
+            </ul>
+          </div>
+          <div class="imp-compare-col imp-compare-best">
+            <h3>Prótese protocolo</h3>
+            <ul>
+              <li>Parafusada sobre implantes: fica firme no lugar.</li>
+              <li>Não é retirada para comer nem para dormir.</li>
+              <li>Na arcada de cima, não cobre o céu da boca: melhor sensação dos alimentos e mais conforto para falar.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="imp-small">Qual é a melhor opção para o seu caso é definido na avaliação.</p>
+        <figure class="imp-fig-caso">
+          <img src="/images/implantes/protocolo-instalado-lateral.webp" alt="Prótese protocolo fixa instalada, de cima e de baixo, em paciente do Dr. Jamil" width="1280" height="800" loading="lazy" decoding="async" />
+          <figcaption>Prótese protocolo instalada, de cima e de baixo. Caso do Dr. Jamil, com autorização do paciente.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PASSO A PASSO -->
+    <section class="imp-sec" id="como-e-feito">
+      <div class="imp-wrap">
+        <p class="imp-eyebrow">Como é feito</p>
+        <h2>O tratamento com protocolo, passo a passo</h2>
+        <ol class="imp-steps">
+          {passos.map((p, i) => (
+            <li>
+              <span class="imp-step-n">{String(i + 1).padStart(2, '0')}</span>
+              <div><h3>{p.t}</h3><p>{p.d}</p></div>
+            </li>
+          ))}
+        </ol>
+        <p class="imp-small">Veja também: <LinkPagina href="/implantes-dentarios/">implantes dentários</LinkPagina>, <LinkPagina href="/carga-imediata/">carga imediata</LinkPagina> e <LinkPagina href="/cirurgia-guiada/">cirurgia guiada</LinkPagina>.</p>
+      </div>
+    </section>
+
+    <!-- DR JAMIL -->
+    <section class="imp-sec imp-soft" id="dr-jamil">
+      <div class="imp-wrap imp-doc">
+        <img src="/images/jamil-blue.webp" alt="Dr. Jamil Alberto Mizrahi, especialista em Prótese Dentária e Implantodontia" width="832" height="838" loading="lazy" decoding="async" />
+        <div>
+          <p class="imp-eyebrow">Quem atende</p>
+          <h2>Dr. Jamil Alberto Mizrahi</h2>
+          <ul class="imp-checks">
+            <li>Especialista em Prótese Dentária e em Implantodontia. CRO-RJ 21.872.</li>
+            <li>Mestre em Odontologia (UVA). Foi professor da Especialização em Implantodontia (IOM).</li>
+            <li>Quem planeja a prótese é quem instala os implantes: o próprio Dr. Jamil, do início ao fim.</li>
+            <li>Impressão 3D no consultório para guias cirúrgicos e, quando o caso permite, próteses.</li>
+          </ul>
+          <p class="imp-more"><LinkPagina href="/dr-jamil-mizrahi/">Conheça a formação completa do Dr. Jamil ›</LinkPagina></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="imp-sec" id="perguntas">
+      <div class="imp-wrap imp-faq">
+        <div>
+          <p class="imp-eyebrow">Perguntas frequentes</p>
+          <h2>Dúvidas sobre prótese protocolo</h2>
+          <p>Não encontrou a sua dúvida? Fale direto com o Dr. Jamil pelo WhatsApp.</p>
+        </div>
+        <div class="imp-faq-list">
+          {faq.map((f) => (
+            <details>
+              <summary><h3>{f.q}</h3></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ONDE -->
+    <section class="imp-local">
+      <img class="imp-local-bg" src="/images/implantes/vista-praca-nossa-senhora-da-paz.webp" alt="Vista do consultório para a Praça Nossa Senhora da Paz, em Ipanema" width="1200" height="675" loading="lazy" decoding="async" />
+      <div class="imp-wrap imp-local-in">
+        <p class="imp-eyebrow">Onde estamos</p>
+        <h2>Consultório em Ipanema</h2>
+        <address>
+          Rua Visconde de Pirajá, 330, sala 1207 · Ipanema, Rio de Janeiro · CEP 22410-000<br />
+          Ao lado do metrô Nossa Senhora da Paz
+        </address>
+        <p>Segunda a sexta, das 8h às 18h, com hora marcada. Não atendemos planos odontológicos.</p>
+        <div class="imp-ctas">
+          <a class="imp-btn imp-btn-wa" href={wa('SO')} data-wa data-msg={waMsg} target="_blank" rel="noopener">Marcar uma avaliação no WhatsApp</a>
+          <a class="imp-btn imp-btn-ghost" href="https://maps.google.com/?cid=4857194340470349743" target="_blank" rel="noopener">Ver no mapa</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <Footer slot="footer" />
+
+  <Fragment slot="modals">
+    <WhatsAppButton message={`${waMsg} (cód. SO)`} />
+    <OrigemWhatsApp fallback={waMsg} />
+  </Fragment>
+</Layout>

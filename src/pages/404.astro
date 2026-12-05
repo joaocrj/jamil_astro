@@ -1,0 +1,111 @@
+---
+// 404.astro - Página não encontrada (gera /404.html; o Cloudflare Pages devolve status 404)
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+const waMsg = 'Olá, Dr. Jamil! Estava no site e não encontrei uma página. (cód. SO)';
+const waHref = `https://wa.me/5521986631972?text=${encodeURIComponent(waMsg)}`;
+---
+
+<Layout
+  title="Página não encontrada | Dr. Jamil Alberto Mizrahi"
+  description="A página que você procurou não existe ou mudou de endereço. Veja os tratamentos do consultório do Dr. Jamil em Ipanema."
+  bodyClass="wp-singular page-template-default page wp-theme-Divi et-tb-has-template et-tb-has-header et_button_no_icon et_pb_footer_columns1 et_cover_background et_pb_gutter et_pb_gutters3 et_no_sidebar et_divi_theme et-db"
+  articleId="pagina-nao-encontrada"
+  articleClass="page type-page status-publish hentry"
+  noindex
+>
+  <Header slot="header" />
+
+  <section class="nf">
+    <div class="nf-in">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1>Página não encontrada</h1>
+      <p class="nf-lead">O endereço que você abriu não existe ou mudou de lugar. Talvez você esteja procurando um destes:</p>
+      <ul class="nf-links">
+        <li><a href="/">Página inicial</a></li>
+        <li><a href="/implantes-dentarios/">Implantes dentários</a></li>
+        <li><a href="/dr-jamil-mizrahi/">Sobre o Dr. Jamil</a></li>
+        <li><a href="/#localizacao">Como chegar ao consultório</a></li>
+      </ul>
+      <a class="nf-wa" href={waHref} data-wa target="_blank" rel="noopener noreferrer">Falar com o consultório no WhatsApp</a>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+
+  <Fragment slot="modals">
+    <WhatsAppButton message={waMsg} />
+  </Fragment>
+</Layout>
+
+<style>
+  .nf {
+    background: linear-gradient(135deg, #102f3f 0%, #153e52 55%, #1b5a78 100%);
+    color: #fff;
+    padding: 110px 24px 120px;
+    text-align: center;
+  }
+  .nf-in { max-width: 640px; margin: 0 auto; }
+  .nf-code {
+    font-family: Montserrat, Helvetica, Arial, sans-serif;
+    font-size: 5.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #2faad6;
+    margin: 0 0 12px;
+    padding: 0;
+  }
+  .nf h1 {
+    font-family: Montserrat, Helvetica, Arial, sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 16px;
+    padding: 0;
+  }
+  .nf-lead { font-size: 1.1rem; line-height: 1.7; color: rgba(255,255,255,.88); margin: 0 0 28px; padding: 0; }
+  .nf-links {
+    list-style: none;
+    margin: 0 0 34px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .nf-links li { padding: 0; margin: 0; }
+  .nf-links a {
+    display: block;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 12px;
+    color: #fff;
+    font-family: Montserrat, Helvetica, Arial, sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    text-decoration: none;
+    transition: background .2s, border-color .2s;
+  }
+  .nf-links a:hover { background: rgba(255,255,255,.08); border-color: #2faad6; }
+  .nf-wa {
+    display: inline-block;
+    background: #25a244;
+    color: #fff;
+    font-family: Montserrat, Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    padding: 15px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(37,162,68,.35);
+  }
+  .nf-wa:hover { background: #1f8f3b; }
+  @media (max-width: 480px) {
+    .nf { padding: 70px 20px 90px; }
+    .nf-code { font-size: 4.2rem; }
+    .nf h1 { font-size: 1.7rem; }
+    .nf-links { grid-template-columns: 1fr; }
+    .nf-wa { display: block; font-size: .95rem; padding: 15px 18px; }
+  }
+</style>

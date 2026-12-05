@@ -1,0 +1,12 @@
+---
+// LinkPagina.astro - Link para outra página de conteúdo. Se a página ainda não foi publicada
+// (fora de src/data/publicadas.ts), mostra só o texto, sem link.
+import { publicada } from '../data/publicadas';
+
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: cls } = Astro.props;
+---
+{publicada(href) ? <a href={href} class={cls}><slot /></a> : <span class={cls}><slot /></span>}

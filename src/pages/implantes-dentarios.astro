@@ -1,0 +1,292 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import LinkPagina from '../components/LinkPagina.astro';
+import { publicada } from '../data/publicadas';
+import '../styles/paginas.css';
+
+const site = 'https://jamildentista.com.br';
+const url = `${site}/implantes-dentarios/`;
+const title = 'Implante dentário em Ipanema | Dr. Jamil Mizrahi';
+const description =
+  'Implante dentário em Ipanema para um dente, ponte ou prótese fixa, com planejamento digital. Dr. Jamil Mizrahi, CRO-RJ 21.872. Consultório particular.';
+const revisado = '2026-12-05'; // data da última atualização do conteúdo
+
+const waMsg = 'Olá, Dr. Jamil! Gostaria de saber como funciona a avaliação para implante dentário.';
+const waBase = 'https://wa.me/5521986631972?text=';
+const wa = (code: string) => `${waBase}${encodeURIComponent(`${waMsg} (cód. ${code})`)}`;
+
+const passos = [
+  { t: 'Avaliação', d: 'Consulta com o próprio Dr. Jamil: conversa sobre o que incomoda, exame da boca e pedido de exames de imagem quando necessário.' },
+  { t: 'Escaneamento e planejamento digital', d: 'A boca é escaneada sem massa de moldagem. Com a tomografia, o implante é planejado no computador: posição, profundidade e inclinação.' },
+  { t: 'Guia cirúrgico impresso em 3D', d: 'Quando indicada a cirurgia guiada, o planejamento vira um guia impresso que orienta a instalação conforme o planejado. É uma cirurgia menos invasiva: quando o caso permite, não há corte na gengiva nem pontos, o pós-operatório é melhor e o paciente volta mais rápido às atividades.' },
+  { t: 'Instalação do implante', d: 'Com anestesia local, no consultório. Quando indicado, com acompanhamento de médico anestesista.' },
+  { t: 'Prótese provisória', d: 'Em alguns casos, a prótese provisória é instalada logo após a cirurgia (carga imediata). Em outros, aguarda-se a cicatrização.' },
+  { t: 'Prótese definitiva', d: 'Depois da cicatrização, que costuma levar alguns meses, é instalada a coroa, a ponte ou o protocolo definitivo.' },
+  { t: 'Acompanhamento', d: 'Consultas de revisão para cuidar do implante e da gengiva ao longo dos anos.' },
+];
+
+const faq = [
+  { q: 'O implante dentário dói?', a: 'A cirurgia é feita com anestesia local. O desconforto depois do procedimento é acompanhado com a medicação indicada pelo Dr. Jamil. A recuperação varia de caso para caso e as orientações são dadas no dia da cirurgia.' },
+  { q: 'Posso fazer a cirurgia com anestesista?', a: 'Sim. O consultório trabalha com médico anestesista. Quando indicado, a cirurgia pode ser feita com o acompanhamento dele, para mais conforto e tranquilidade, inclusive para quem tem ansiedade.' },
+  { q: 'Quanto tempo leva o tratamento?', a: 'Varia de caso para caso. Entre a instalação do implante e a prótese definitiva há, em geral, alguns meses de cicatrização. Com carga imediata, quando indicada, a prótese provisória é instalada logo após a cirurgia. O prazo do seu caso é explicado na avaliação.' },
+  { q: 'Quanto tempo dura um implante?', a: 'Um implante bem planejado, com higiene em casa e revisões periódicas, pode durar muitos anos. A durabilidade depende dos cuidados, da saúde geral e das consultas de acompanhamento.' },
+  { q: 'Qualquer pessoa pode colocar implante?', a: 'Depende da saúde geral e da quantidade de osso disponível, o que se vê na avaliação, com exame clínico e de imagem e, em condições como diabetes, exames laboratoriais. Quando falta osso, pode ser necessário um enxerto antes do implante. Só a avaliação diz o que é possível no seu caso.' },
+  { q: 'Preciso ficar sem dente durante o tratamento?', a: 'Na maioria dos casos, não. Usa-se uma prótese provisória enquanto o implante cicatriza e, em alguns casos, ela é instalada logo após a cirurgia.' },
+  { q: 'Quantos dias de repouso depois da cirurgia?', a: 'Depende da extensão do procedimento. Muitos pacientes retomam as atividades leves em poucos dias. As orientações e, se necessário, o atestado são dados no dia da cirurgia.' },
+  { q: 'Quanto custa um implante dentário?', a: 'Depende do número de implantes, da quantidade de osso e do tipo de prótese. Por isso, o valor só é apresentado depois da avaliação, junto com o plano de tratamento.' },
+  { q: 'Vocês atendem plano odontológico?', a: 'Não. O consultório é particular.' },
+];
+
+const extraSchema = [
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Implantes dentários', item: url },
+    ],
+  },
+  {
+    '@type': 'Person',
+    '@id': `${site}/#dr-jamil`,
+    name: 'Jamil Alberto Mizrahi',
+    honorificPrefix: 'Dr.',
+    jobTitle: 'Cirurgião-dentista, especialista em Prótese Dentária e Implantodontia',
+    image: `${site}/images/jamil-blue.webp`,
+    worksFor: { '@id': `${site}/#organization` },
+    identifier: { '@type': 'PropertyValue', propertyID: 'CRO-RJ', value: '21872' },
+    hasCredential: [
+      { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Especialização', name: 'Especialista em Prótese Dentária' },
+      { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Especialização', name: 'Especialista em Implantodontia' },
+      { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Mestrado', name: 'Mestre em Odontologia (UVA)' },
+    ],
+    sameAs: ['https://www.instagram.com/jamilmizrahi/'],
+  },
+  {
+    '@type': 'MedicalProcedure',
+    '@id': `${url}#procedimento`,
+    name: 'Implante dentário',
+    alternateName: ['Implante dental', 'Implantodontia'],
+    procedureType: 'https://schema.org/SurgicalProcedure',
+    bodyLocation: 'Boca',
+    howPerformed: 'Planejamento digital a partir de escaneamento intraoral e tomografia; instalação do implante com anestesia local, com guia cirúrgico impresso em 3D quando indicado.',
+    url,
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  image="/images/implantes/consultorio-cadeira-ipanema.webp"
+  canonicalURL={url}
+  bodyClass="wp-singular page-template-default page wp-theme-Divi et-tb-has-template et-tb-has-header et_button_no_icon et_pb_footer_columns1 et_cover_background et_pb_gutter et_pb_gutters3 et_no_sidebar et_divi_theme et-db"
+  articleId="implantes-dentarios"
+  articleClass="page type-page status-publish hentry"
+  extraSchema={extraSchema}
+>
+  <Header slot="header" />
+
+  <div class="imp">
+    <!-- TOPO -->
+    <section class="imp-hero">
+      <div class="imp-wrap imp-hero-in">
+        <div class="imp-hero-txt">
+          <nav class="imp-crumbs" aria-label="Você está em">
+            <a href="/">Início</a><span aria-hidden="true">›</span><span aria-current="page">Implantes dentários</span>
+          </nav>
+          <p class="imp-eyebrow">Implantodontia em Ipanema</p>
+          <h1>Implante dentário em Ipanema</h1>
+          <p class="imp-lead">
+            O implante substitui a raiz de um dente perdido e serve de suporte a uma coroa, uma ponte ou uma prótese fixa,
+            conforme o caso.
+          </p>
+          <p class="imp-cred">
+            <strong>Dr. Jamil Alberto Mizrahi</strong> · Cirurgião-dentista · CRO-RJ 21.872 · Especialista em Prótese Dentária e Implantodontia
+          </p>
+          <div class="imp-ctas">
+            <a class="imp-btn imp-btn-wa" href={wa('SO')} data-wa data-msg={waMsg} target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+              Tirar uma dúvida no WhatsApp
+            </a>
+            <a class="imp-btn imp-btn-line" href="tel:+5521986631972" data-tel>Ligar (21) 98663-1972</a>
+          </div>
+          <ul class="imp-facts" aria-label="Destaques">
+            <li><strong>30+ anos</strong><span>de experiência</span></li>
+            <li><strong>Fluxo digital</strong><span>escaneamento e 3D</span></li>
+            <li><strong>Particular</strong><span>com hora marcada</span></li>
+          </ul>
+        </div>
+        <figure class="imp-hero-fig">
+          <img
+            src="/images/implantes/consultorio-cadeira-ipanema.webp"
+            alt="Consultório do Dr. Jamil em Ipanema, com cadeira odontológica e vista para a Praça Nossa Senhora da Paz"
+            width="1200" height="675" fetchpriority="high" decoding="async"
+          />
+          <figcaption>Consultório na Visconde de Pirajá, com vista para a Praça Nossa Senhora da Paz.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PARA QUEM -->
+    <section class="imp-sec">
+      <div class="imp-wrap imp-two">
+        <div>
+          <p class="imp-eyebrow">Para quem é</p>
+          <h2>Quando o implante dentário é indicado</h2>
+          <ul class="imp-checks">
+            <li>Quem perdeu um ou mais dentes e quer uma solução fixa, sem dentadura removível.</li>
+            <li>Quem usa prótese removível ou dentadura e quer mais firmeza para mastigar e falar.</li>
+            <li>Quem tem dentes muito comprometidos e precisa de um plano para substituí-los.</li>
+          </ul>
+        </div>
+        <aside class="imp-note">
+          <h3>Todo caso começa pela avaliação</h3>
+          <p>
+            Nem todo mundo pode colocar implante logo de início. Depende da saúde geral e da quantidade de osso
+            disponível, e isso só se sabe com exame clínico e de imagem. Condições como diabetes são avaliadas com exames
+            laboratoriais, e o hábito de fumar, caso a caso.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PASSO A PASSO -->
+    <section class="imp-sec imp-soft" id="como-e-feito">
+      <div class="imp-wrap">
+        <p class="imp-eyebrow">Como é feito</p>
+        <h2>O tratamento com implante, passo a passo</h2>
+        <ol class="imp-steps">
+          {passos.map((p, i) => (
+            <li>
+              <span class="imp-step-n">{String(i + 1).padStart(2, '0')}</span>
+              <div><h3>{p.t}</h3><p>{p.d}</p></div>
+            </li>
+          ))}
+        </ol>
+        {(publicada('/cirurgia-guiada/') || publicada('/carga-imediata/')) && (<p class="imp-small">Saiba como funcionam a <LinkPagina href="/cirurgia-guiada/">cirurgia guiada</LinkPagina> e a <LinkPagina href="/carga-imediata/">carga imediata</LinkPagina>, quando o caso permite.</p>)}
+      </div>
+    </section>
+
+    <!-- TECNOLOGIA -->
+    <section class="imp-sec" id="tecnologia">
+      <div class="imp-wrap">
+        <p class="imp-eyebrow">Tecnologia no consultório</p>
+        <h2>Planejamento digital do início ao fim</h2>
+        <div class="imp-cards">
+          <article class="imp-card">
+            <img src="/images/implantes/escaneamento-digital-3d.webp" alt="Modelo 3D dos dentes gerado pelo escaneamento intraoral no consultório" width="899" height="1124" loading="lazy" decoding="async" />
+            <div><h3>Escaneamento intraoral</h3><p>Imagem 3D da boca em minutos, sem a massa de moldagem.</p></div>
+          </article>
+          <article class="imp-card">
+            <img src="/images/implantes/guias-cirurgicas-varias.webp" alt="Guias cirúrgicos impressos em 3D no consultório do Dr. Jamil, para implantes unitários, pontes e protocolo" width="1200" height="900" loading="lazy" decoding="async" />
+            <div><h3>Planejamento e guia cirúrgico</h3><p>O implante e a prótese são planejados no computador antes da cirurgia e, quando indicado, viram um guia impresso em 3D.</p></div>
+          </article>
+          <article class="imp-card">
+            <img src="/images/implantes/impressora-3d-consultorio.webp" alt="Impressora 3D e unidade de cura no consultório do Dr. Jamil" width="899" height="590" loading="lazy" decoding="async" />
+            <div><h3>Prótese impressa no consultório</h3><p>Quando o caso permite, coroas e pontes são impressas no próprio consultório e ficam prontas em 24 a 48 horas, ou até no mesmo dia, em vez de cerca de uma semana no laboratório.</p></div>
+          </article>
+        </div>
+        {publicada('/planejamento-digital-3d/') && (<p class="imp-small">Saiba mais sobre o <LinkPagina href="/planejamento-digital-3d/">planejamento digital e a impressão 3D</LinkPagina> no consultório.</p>)}
+      </div>
+    </section>
+
+    <!-- TIPOS -->
+    <section class="imp-sec imp-soft">
+      <div class="imp-wrap">
+        <p class="imp-eyebrow">Qual prótese</p>
+        <h2>Implante unitário, ponte ou protocolo?</h2>
+        <div class="imp-types">
+          <div><span class="imp-type-k">1 dente</span><h3>Implante unitário</h3><p>Um implante com uma coroa.</p></div>
+          <div><span class="imp-type-k">Vários dentes</span><h3>Ponte sobre implantes</h3><p>Implantes com uma ponte fixa, sem precisar de um implante para cada dente.</p></div>
+          <div><span class="imp-type-k">Arcada inteira</span><h3><LinkPagina href="/protocolo-dentario/">Prótese protocolo</LinkPagina></h3><p>Uma prótese fixa parafusada sobre alguns implantes, que substitui todos os dentes de uma arcada.</p>{publicada('/protocolo-dentario/') && (<p class="imp-more"><LinkPagina href="/protocolo-dentario/">Saiba mais sobre o protocolo ›</LinkPagina></p>)}</div>
+        </div>
+        <p class="imp-small">O tipo indicado para o seu caso é definido na avaliação.</p>
+      </div>
+    </section>
+
+    <!-- DR JAMIL -->
+    <section class="imp-sec" id="dr-jamil">
+      <div class="imp-wrap imp-doc">
+        <img src="/images/jamil-blue.webp" alt="Dr. Jamil Alberto Mizrahi, cirurgião-dentista em Ipanema" width="832" height="838" loading="lazy" decoding="async" />
+        <div>
+          <p class="imp-eyebrow">Quem atende</p>
+          <h2>Dr. Jamil Alberto Mizrahi</h2>
+          <ul class="imp-checks">
+            <li>Mais de 30 anos de experiência, formado em 1995 (FOC).</li>
+            <li>Especialista em Prótese Dentária e em Implantodontia. CRO-RJ 21.872.</li>
+            <li>Mestre em Odontologia (UVA). Foi professor da Especialização em Implantodontia (IOM).</li>
+            <li>Quem planeja a prótese é quem instala o implante: o próprio Dr. Jamil, do início ao fim.</li>
+            <li>Consultório particular, com hora marcada, ao lado do metrô Nossa Senhora da Paz.</li>
+          </ul>
+          <p class="imp-more"><LinkPagina href="/dr-jamil-mizrahi/">Conheça a formação completa do Dr. Jamil ›</LinkPagina></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="imp-sec imp-soft" id="perguntas">
+      <div class="imp-wrap imp-faq">
+        <div>
+          <p class="imp-eyebrow">Perguntas frequentes</p>
+          <h2>Dúvidas sobre implante dentário</h2>
+          <p>Não encontrou a sua dúvida? Fale direto com o Dr. Jamil pelo WhatsApp.</p>
+        </div>
+        <div class="imp-faq-list">
+          {faq.map((f) => (
+            <details>
+              <summary><h3>{f.q}</h3></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ONDE -->
+    <section class="imp-local">
+      <img class="imp-local-bg" src="/images/implantes/vista-praca-nossa-senhora-da-paz.webp" alt="Vista do consultório para a Praça Nossa Senhora da Paz, em Ipanema" width="1200" height="675" loading="lazy" decoding="async" />
+      <div class="imp-wrap imp-local-in">
+        <p class="imp-eyebrow">Onde estamos</p>
+        <h2>Consultório em Ipanema</h2>
+        <address>
+          Rua Visconde de Pirajá, 330, sala 1207 · Ipanema, Rio de Janeiro · CEP 22410-000<br />
+          Ao lado do metrô Nossa Senhora da Paz
+        </address>
+        <p>Segunda a sexta, das 8h às 18h, com hora marcada. Não atendemos planos odontológicos.</p>
+        <div class="imp-ctas">
+          <a class="imp-btn imp-btn-wa" href={wa('SO')} data-wa data-msg={waMsg} target="_blank" rel="noopener">Marcar uma avaliação no WhatsApp</a>
+          <a class="imp-btn imp-btn-ghost" href="https://maps.google.com/?cid=4857194340470349743" target="_blank" rel="noopener">Ver no mapa</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <Footer slot="footer" />
+
+  <Fragment slot="modals">
+    <WhatsAppButton message={`${waMsg} (cód. SO)`} />
+  </Fragment>
+</Layout>
+
+<script is:inline>
+  // Código de origem na mensagem do WhatsApp: GM se a visita veio do Perfil no Google (utm_source=gbp), senão SO.
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.get('utm_source') === 'gbp') sessionStorage.setItem('jd_origem', 'GM');
+      var code = sessionStorage.getItem('jd_origem') || 'SO';
+      if (code === 'SO') return;
+      document.querySelectorAll('a[data-wa]').forEach(function (a) {
+        var msg = a.getAttribute('data-msg') || 'Olá, Dr. Jamil! Gostaria de saber como funciona a avaliação para implante dentário.';
+        a.href = 'https://wa.me/5521986631972?text=' + encodeURIComponent(msg + ' (cód. ' + code + ')');
+      });
+    } catch (e) {}
+  })();
+</script>
+
+
