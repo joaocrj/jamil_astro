@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import OrigemWhatsApp from '../components/OrigemWhatsApp.astro';
 import LinkPagina from '../components/LinkPagina.astro';
 import { publicada } from '../data/publicadas';
 import '../styles/paginas.css';
@@ -270,23 +271,6 @@ const extraSchema = [
 
   <Fragment slot="modals">
     <WhatsAppButton message={`${waMsg} (cód. SO)`} />
+    <OrigemWhatsApp fallback={waMsg} />
   </Fragment>
 </Layout>
-
-<script is:inline>
-  // Código de origem na mensagem do WhatsApp: GM se a visita veio do Perfil no Google (utm_source=gbp), senão SO.
-  (function () {
-    try {
-      var p = new URLSearchParams(location.search);
-      if (p.get('utm_source') === 'gbp') sessionStorage.setItem('jd_origem', 'GM');
-      var code = sessionStorage.getItem('jd_origem') || 'SO';
-      if (code === 'SO') return;
-      document.querySelectorAll('a[data-wa]').forEach(function (a) {
-        var msg = a.getAttribute('data-msg') || 'Olá, Dr. Jamil! Gostaria de saber como funciona a avaliação para implante dentário.';
-        a.href = 'https://wa.me/5521986631972?text=' + encodeURIComponent(msg + ' (cód. ' + code + ')');
-      });
-    } catch (e) {}
-  })();
-</script>
-
-

@@ -77,8 +77,6 @@
   .imp .imp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
   .imp .imp-card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
   .imp .imp-card img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
-  .imp .imp-card-ilus { position: relative; }
-  .imp .imp-ilus { position: absolute; top: .7rem; left: .7rem; background: rgb(14 47 64 / 80%); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .05em; padding: .25rem .6rem; border-radius: 999px; font-family: 'Montserrat', Arial, sans-serif; }
   .imp .imp-card > div { padding: 1.3rem 1.4rem 1.5rem; }
   .imp .imp-card h3 { margin-bottom: .45rem; }
   .imp .imp-card p { margin: 0; font-size: .98rem; }
@@ -113,7 +111,6 @@
   .imp .imp-local h2 { color: #fff; }
   .imp .imp-local .imp-eyebrow { color: var(--sky); }
   .imp .imp-local address { font-style: normal; font-size: 1.1rem; color: #fff; margin-bottom: 1rem; }
-  .imp .imp-review { font-size: .85rem; color: #6b7b86; padding-top: 1.4rem !important; padding-bottom: 1.4rem !important; margin: 0 auto !important; }
 
   /* página do Dr. Jamil */
   .imp .imp-hero-portrait { display: flex; justify-content: center; }
@@ -127,8 +124,6 @@
   .imp .imp-more { margin-top: .7rem !important; font-weight: 700; font-size: .95rem; }
   .imp .imp-more a { text-decoration: none; }
 
-  .imp .imp-fig-ilus { position: relative; }
-  .imp .imp-fig-ilus .imp-ilus { top: .9rem; left: .9rem; }
 
   /* comparação (protocolo) */
   .imp .imp-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
