@@ -7,6 +7,8 @@ interface Props {
   bodyClass?: string;
   articleId?: string;
   articleClass?: string;
+  extraSchema?: Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const {
@@ -16,7 +18,9 @@ const {
   canonicalURL = "https://jamildentista.com.br/",
   bodyClass = "home wp-singular page-template-default page page-id-40 wp-theme-Divi et-tb-has-template et-tb-has-header et_button_no_icon et_button_custom_icon et_pb_button_helper_class et_pb_footer_columns1 et_cover_background et_pb_gutter linux et_pb_gutters3 et_pb_pagebuilder_layout et_no_sidebar et_divi_theme et-db",
   articleId = "post-40",
-  articleClass = "post-40 page type-page status-publish hentry"
+  articleClass = "post-40 page type-page status-publish hentry",
+  extraSchema = [],
+  noindex = false
 } = Astro.props;
 
 const siteUrl = "https://jamildentista.com.br";
@@ -26,7 +30,7 @@ const schemaOrg = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["MedicalClinic", "Dentist", "LocalBusiness", "Organization"],
+      "@type": "Dentist",
       "@id": "https://jamildentista.com.br/#organization",
       "name": "Dr. Jamil Alberto Mizrahi - Dentista em Ipanema - RJ",
       "url": "https://jamildentista.com.br",
@@ -49,7 +53,7 @@ const schemaOrg = {
         "streetAddress": "Rua Visconde de Pirajá, 330, Sala 1207",
         "addressLocality": "Ipanema",
         "addressRegion": "RJ",
-        "postalCode": "22410-002",
+        "postalCode": "22410-000",
         "addressCountry": "BR"
       },
       "geo": {
@@ -57,7 +61,7 @@ const schemaOrg = {
         "latitude": -22.9845,
         "longitude": -43.2045
       },
-      "openingHours": ["Mo-Fr 09:00-17:00"],
+      "openingHours": ["Mo-Fr 08:00-18:00"],
       "image": `${siteUrl}/images/jamil-blue.webp`,
       "medicalSpecialty": [
         "Implantology",
@@ -83,7 +87,8 @@ const schemaOrg = {
       "isPartOf": { "@id": "https://jamildentista.com.br/#website" },
       "about": { "@id": "https://jamildentista.com.br/#organization" },
       "inLanguage": "pt-BR"
-    }
+    },
+    ...extraSchema
   ]
 };
 ---
@@ -95,8 +100,10 @@ const schemaOrg = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex
+      ? <meta name="robots" content="noindex, follow" />
+      : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
 
     <!-- Open Graph / Facebook -->
     <meta property="og:locale" content="pt_BR" />

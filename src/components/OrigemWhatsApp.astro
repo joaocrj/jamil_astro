@@ -1,0 +1,23 @@
+---
+// OrigemWhatsApp.astro - Troca o código de origem nas mensagens do WhatsApp.
+// Visita vinda do Perfil no Google (utm_source=gbp) => "GM"; senão fica "SO" (já no HTML).
+// Cada link com data-wa usa a sua data-msg; sem data-msg, usa `fallback`.
+interface Props {
+  fallback: string;
+}
+const { fallback } = Astro.props;
+---
+<script is:inline define:vars={{ fallback }}>
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.get('utm_source') === 'gbp') sessionStorage.setItem('jd_origem', 'GM');
+      var code = sessionStorage.getItem('jd_origem') || 'SO';
+      if (code === 'SO') return;
+      document.querySelectorAll('a[data-wa]').forEach(function (a) {
+        var msg = a.getAttribute('data-msg') || fallback;
+        a.href = 'https://wa.me/5521986631972?text=' + encodeURIComponent(msg + ' (cód. ' + code + ')');
+      });
+    } catch (e) {}
+  })();
+</script>

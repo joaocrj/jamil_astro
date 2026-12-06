@@ -1,12 +1,18 @@
 ---
 // WhatsAppButton.astro - Botão Flutuante do WhatsApp
+interface Props {
+  message?: string;
+}
+const { message = 'Olá Dr. Jamil, gostaria de informações sobre tratamentos.' } = Astro.props;
+const waHref = `https://wa.me/5521986631972?text=${encodeURIComponent(message)}`;
 ---
 <aside
   class="whatsapp-fixed-wrapper"
   aria-label="Atendimento via WhatsApp"
 >
   <a
-    href="https://wa.me/5521986631972?text=Ol%C3%A1%20Dr.%20Jamil%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20tratamentos."
+    href={waHref}
+    data-wa
     target="_blank"
     rel="noopener noreferrer"
     class="whatsapp-float-btn"

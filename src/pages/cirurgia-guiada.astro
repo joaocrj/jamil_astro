@@ -1,0 +1,265 @@
+---
+// cirurgia-guiada.astro - Página "Implante com cirurgia guiada"
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import OrigemWhatsApp from '../components/OrigemWhatsApp.astro';
+import LinkPagina from '../components/LinkPagina.astro';
+import { publicada } from '../data/publicadas';
+import '../styles/paginas.css';
+
+const site = 'https://jamildentista.com.br';
+const url = `${site}/cirurgia-guiada/`;
+const title = 'Implante com cirurgia guiada em Ipanema | Dr. Jamil Mizrahi';
+const description =
+  'Cirurgia guiada em Ipanema: um guia impresso em 3D orienta a instalação do implante, quando indicada na avaliação. Dr. Jamil Mizrahi, CRO-RJ 21.872.';
+const revisado = '2026-12-05'; // data da última atualização do conteúdo
+
+const waMsg = 'Olá, Dr. Jamil! Gostaria de saber se a cirurgia guiada é possível no meu caso.';
+const waBase = 'https://wa.me/5521986631972?text=';
+const wa = (code: string) => `${waBase}${encodeURIComponent(`${waMsg} (cód. ${code})`)}`;
+
+const passos = [
+  { t: 'Avaliação', d: 'Consulta com o próprio Dr. Jamil: exame da boca, pedido de tomografia para ver o osso disponível e, em condições como diabetes, exames laboratoriais.' },
+  { t: 'Escaneamento intraoral', d: 'A boca é escaneada sem massa de moldagem. O resultado é um modelo 3D dos dentes e da gengiva.' },
+  { t: 'Planejamento no computador', d: 'O escaneamento é somado à tomografia. No computador, o Dr. Jamil define a posição, a profundidade e a inclinação de cada implante, já pensando na prótese.' },
+  { t: 'Guia impresso em 3D', d: 'O planejamento vira um guia cirúrgico, impresso em 3D no próprio consultório, que se encaixa na boca e orienta a instalação.' },
+  { t: 'Cirurgia com o guia', d: 'Com anestesia local, o guia orienta a instalação conforme o planejamento. Quando o caso permite, sem corte na gengiva e sem pontos.' },
+  { t: 'Prótese', d: 'Quando o caso permite, a prótese provisória é instalada logo após a cirurgia (carga imediata). A definitiva vem depois da cicatrização.' },
+  { t: 'Acompanhamento', d: 'Consultas de revisão para cuidar do implante e da gengiva ao longo dos anos.' },
+];
+
+const faq = [
+  { q: 'O que é a cirurgia guiada?', a: 'É a instalação do implante com um guia impresso em 3D a partir do planejamento digital. É uma cirurgia menos invasiva: quando o caso permite, não há corte na gengiva nem pontos, o pós-operatório é melhor e o paciente volta mais rápido às atividades.' },
+  { q: 'Precisa de corte na gengiva?', a: 'Quando o caso permite, não: o implante é instalado através do guia, sem corte na gengiva e sem pontos. Isso é definido no planejamento.' },
+  { q: 'Quem toma anticoagulante pode fazer?', a: 'A cirurgia guiada pode ser uma boa opção para quem toma anticoagulante ou tem pressão alterada, porque é menos invasiva e permite voltar à medicação mais cedo. Cada caso é avaliado junto com o médico do paciente.' },
+  { q: 'A cirurgia guiada dói?', a: 'A cirurgia é feita com anestesia local. O desconforto depois do procedimento é acompanhado com a medicação indicada pelo Dr. Jamil. A recuperação varia de caso para caso e as orientações são dadas no dia da cirurgia.' },
+  { q: 'Qualquer pessoa pode fazer cirurgia guiada?', a: 'A indicação vem do planejamento: é feita depois da avaliação, da tomografia e do planejamento digital.' },
+  { q: 'Onde o guia é feito?', a: 'No próprio consultório. O guia é impresso em 3D a partir do planejamento feito pelo Dr. Jamil, o mesmo profissional que instala o implante.' },
+  { q: 'Dá para fazer cirurgia guiada com carga imediata?', a: 'Sim, quando o caso permite. Como a prótese é planejada junto com o implante, a provisória pode ser preparada antes e instalada logo após a cirurgia.' },
+  { q: 'Quanto custa a cirurgia guiada?', a: 'Depende do número de implantes, da quantidade de osso e do tipo de prótese. Por isso, o valor só é apresentado depois da avaliação, junto com o plano de tratamento.' },
+  { q: 'Vocês atendem plano odontológico?', a: 'Não. O consultório é particular.' },
+];
+
+const extraSchema = [
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Implantes dentários', item: `${site}/implantes-dentarios/` },
+      { '@type': 'ListItem', position: 3, name: 'Cirurgia guiada', item: url },
+    ],
+  },
+  {
+    '@type': 'MedicalProcedure',
+    '@id': `${url}#procedimento`,
+    name: 'Implante com cirurgia guiada',
+    alternateName: ['Cirurgia guiada', 'Implante guiado', 'Implante sem corte'],
+    procedureType: 'https://schema.org/SurgicalProcedure',
+    bodyLocation: 'Boca',
+    howPerformed: 'Planejamento digital a partir de escaneamento intraoral e tomografia; instalação do implante com anestesia local através de um guia cirúrgico impresso em 3D.',
+    url,
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  image="/images/implantes/guias-cirurgicas-impressas.webp"
+  canonicalURL={url}
+  bodyClass="wp-singular page-template-default page wp-theme-Divi et-tb-has-template et-tb-has-header et_button_no_icon et_pb_footer_columns1 et_cover_background et_pb_gutter et_pb_gutters3 et_no_sidebar et_divi_theme et-db"
+  articleId="cirurgia-guiada"
+  articleClass="page type-page status-publish hentry"
+  extraSchema={extraSchema}
+>
+  <Header slot="header" />
+
+  <div class="imp">
+    <!-- TOPO -->
+    <section class="imp-hero">
+      <div class="imp-wrap imp-hero-in">
+        <div class="imp-hero-txt">
+          <nav class="imp-crumbs" aria-label="Você está em">
+            <a href="/">Início</a><span aria-hidden="true">›</span><LinkPagina href="/implantes-dentarios/">Implantes dentários</LinkPagina><span aria-hidden="true">›</span><span aria-current="page">Cirurgia guiada</span>
+          </nav>
+          <p class="imp-eyebrow">Cirurgia guiada em Ipanema</p>
+          <h1>Implante com cirurgia guiada</h1>
+          <p class="imp-lead">
+            O implante é instalado com um guia impresso em 3D, que orienta a instalação conforme o planejamento feito no
+            computador. É uma cirurgia menos invasiva: quando o caso permite, não há corte na gengiva nem pontos, o pós-operatório é melhor e o paciente volta mais rápido às atividades.
+          </p>
+          <p class="imp-cred">
+            <strong>Dr. Jamil Alberto Mizrahi</strong> · Cirurgião-dentista · CRO-RJ 21.872 · Especialista em Prótese Dentária e Implantodontia
+          </p>
+          <div class="imp-ctas">
+            <a class="imp-btn imp-btn-wa" href={wa('SO')} data-wa data-msg={waMsg} target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+              Tirar uma dúvida no WhatsApp
+            </a>
+            <a class="imp-btn imp-btn-line" href="tel:+5521986631972" data-tel>Ligar (21) 98663-1972</a>
+          </div>
+          <ul class="imp-facts" aria-label="Destaques">
+            <li><strong>Planejada</strong><span>no computador</span></li>
+            <li><strong>Guia 3D</strong><span>impresso no consultório</span></li>
+            <li><strong>Indicação</strong><span>definida na avaliação</span></li>
+          </ul>
+        </div>
+        <figure class="imp-hero-fig">
+          <img
+            src="/images/implantes/guias-cirurgicas-impressas.webp"
+            alt="Guias cirúrgicos impressos em 3D no consultório do Dr. Jamil, usados na cirurgia guiada de implantes"
+            width="1200" height="800" fetchpriority="high" decoding="async"
+          />
+          <figcaption>Guias cirúrgicos impressos no consultório: cada um orienta a instalação conforme o planejamento.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PARA QUEM -->
+    <section class="imp-sec">
+      <div class="imp-wrap imp-two">
+        <div>
+          <p class="imp-eyebrow">Para quem é</p>
+          <h2>Implante planejado antes de começar</h2>
+          <p>
+            Na cirurgia guiada, a posição de cada implante é decidida no computador, com base na tomografia e no
+            escaneamento da boca. No dia da cirurgia, um guia impresso em 3D orienta a instalação conforme o
+            planejamento.
+          </p>
+          <ul class="imp-checks">
+            <li>Para quem procura um procedimento planejado no computador, mais preciso e menos invasivo.</li>
+            <li>Para um implante, para vários e para a prótese protocolo.</li>
+            <li>Uma boa opção para quem toma anticoagulante ou tem pressão alterada, avaliada caso a caso.</li>
+            <li>Pode ser combinada com a carga imediata, quando o caso permite.</li>
+          </ul>
+        </div>
+        <aside class="imp-note">
+          <h3>A indicação vem do planejamento</h3>
+          <p>
+            Só depois da avaliação, da tomografia e do planejamento digital é possível dizer se a cirurgia guiada é
+            indicada no seu caso.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- COMPARAÇÃO -->
+    <section class="imp-sec imp-soft" id="diferenca">
+      <div class="imp-wrap">
+        <p class="imp-eyebrow">A diferença</p>
+        <h2>Cirurgia guiada ou cirurgia convencional?</h2>
+        <div class="imp-compare">
+          <div class="imp-compare-col">
+            <h3>Cirurgia convencional</h3>
+            <ul>
+              <li>A posição final do implante é ajustada durante a cirurgia.</li>
+              <li>A gengiva é aberta para ver o osso.</li>
+              <li>Costuma terminar com pontos, com mais sangramento.</li>
+            </ul>
+          </div>
+          <div class="imp-compare-col imp-compare-best">
+            <h3>Cirurgia guiada</h3>
+            <ul>
+              <li>A posição do implante é definida antes, no computador.</li>
+              <li>Um guia impresso em 3D orienta a instalação.</li>
+              <li>Quando o caso permite, sem corte na gengiva e sem pontos: pós-operatório melhor e volta mais rápida às atividades.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="imp-small">A técnica indicada para o seu caso é definida no planejamento.</p>
+      </div>
+    </section>
+
+    <!-- PASSO A PASSO -->
+    <section class="imp-sec" id="como-e-feito">
+      <div class="imp-wrap">
+        <p class="imp-eyebrow">Como é feito</p>
+        <h2>A cirurgia guiada, passo a passo</h2>
+        <ol class="imp-steps">
+          {passos.map((p, i) => (
+            <li>
+              <span class="imp-step-n">{String(i + 1).padStart(2, '0')}</span>
+              <div><h3>{p.t}</h3><p>{p.d}</p></div>
+            </li>
+          ))}
+        </ol>
+        <p class="imp-small">Veja também: <LinkPagina href="/implantes-dentarios/">implantes dentários</LinkPagina>, <LinkPagina href="/carga-imediata/">carga imediata</LinkPagina> e <LinkPagina href="/protocolo-dentario/">prótese protocolo</LinkPagina>.</p>
+      </div>
+    </section>
+
+    <!-- TECNOLOGIA -->
+    <section class="imp-sec imp-soft" id="tecnologia">
+      <div class="imp-wrap">
+        <p class="imp-eyebrow">Tecnologia no consultório</p>
+        <h2>Do escaneamento ao guia, no mesmo lugar</h2>
+        <p>O escaneamento, o planejamento no computador e a impressão do guia são feitos no próprio consultório.</p>
+        <p class="imp-small">Veja como funcionam o <LinkPagina href="/planejamento-digital-3d/">planejamento digital e a impressão 3D</LinkPagina>.</p>
+      </div>
+    </section>
+
+    <!-- DR JAMIL -->
+    <section class="imp-sec" id="dr-jamil">
+      <div class="imp-wrap imp-doc">
+        <img src="/images/jamil-blue.webp" alt="Dr. Jamil Alberto Mizrahi, especialista em Prótese Dentária e Implantodontia" width="832" height="838" loading="lazy" decoding="async" />
+        <div>
+          <p class="imp-eyebrow">Quem atende</p>
+          <h2>Dr. Jamil Alberto Mizrahi</h2>
+          <ul class="imp-checks">
+            <li>Especialista em Prótese Dentária e em Implantodontia. CRO-RJ 21.872.</li>
+            <li>Mestre em Odontologia (UVA). Foi professor da Especialização em Implantodontia (IOM).</li>
+            <li>Quem planeja no computador é quem instala o implante: o próprio Dr. Jamil, do início ao fim.</li>
+          </ul>
+          <p class="imp-more"><LinkPagina href="/dr-jamil-mizrahi/">Conheça a formação completa do Dr. Jamil ›</LinkPagina></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="imp-sec imp-soft" id="perguntas">
+      <div class="imp-wrap imp-faq">
+        <div>
+          <p class="imp-eyebrow">Perguntas frequentes</p>
+          <h2>Dúvidas sobre cirurgia guiada</h2>
+          <p>Não encontrou a sua dúvida? Fale direto com o Dr. Jamil pelo WhatsApp.</p>
+        </div>
+        <div class="imp-faq-list">
+          {faq.map((f) => (
+            <details>
+              <summary><h3>{f.q}</h3></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ONDE -->
+    <section class="imp-local">
+      <img class="imp-local-bg" src="/images/implantes/vista-praca-nossa-senhora-da-paz.webp" alt="Vista do consultório para a Praça Nossa Senhora da Paz, em Ipanema" width="1200" height="675" loading="lazy" decoding="async" />
+      <div class="imp-wrap imp-local-in">
+        <p class="imp-eyebrow">Onde estamos</p>
+        <h2>Consultório em Ipanema</h2>
+        <address>
+          Rua Visconde de Pirajá, 330, sala 1207 · Ipanema, Rio de Janeiro · CEP 22410-000<br />
+          Ao lado do metrô Nossa Senhora da Paz
+        </address>
+        <p>Segunda a sexta, das 8h às 18h, com hora marcada. Não atendemos planos odontológicos.</p>
+        <div class="imp-ctas">
+          <a class="imp-btn imp-btn-wa" href={wa('SO')} data-wa data-msg={waMsg} target="_blank" rel="noopener">Marcar uma avaliação no WhatsApp</a>
+          <a class="imp-btn imp-btn-ghost" href="https://maps.google.com/?cid=4857194340470349743" target="_blank" rel="noopener">Ver no mapa</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <Footer slot="footer" />
+
+  <Fragment slot="modals">
+    <WhatsAppButton message={`${waMsg} (cód. SO)`} />
+    <OrigemWhatsApp fallback={waMsg} />
+  </Fragment>
+</Layout>
